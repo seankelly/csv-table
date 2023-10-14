@@ -26,7 +26,7 @@ Plugin Name: CSV Table
 Plugin URI:
 Description: Converts CSV formatted data to a table.
 Author: Sean Kelly
-Version: 2.0
+Version: 2.1
 Author URI:
 License: GPL2
 */
@@ -34,7 +34,7 @@ License: GPL2
 namespace WGOM;
 
 class CsvTable {
-    const VERSION = 2.0;
+    const VERSION = 2.1;
 
     public static function init() {
         // Add the shortcode for posts.
