@@ -38,12 +38,12 @@ class CsvTable {
 
     public static function init() {
         // Add the shortcode for posts.
-        \add_shortcode('sr', array('WGOM\CsvTable', 'sr_shortcode_cb'));
-        \add_shortcode('table', array('WGOM\CsvTable', 'table_shortcode_cb'));
+        \add_shortcode('sr', array(self::class, 'sr_shortcode_cb'));
+        \add_shortcode('table', array(self::class, 'table_shortcode_cb'));
         // This is for comment text. The shortcode is safe for including in
         // comments, plus I think most people would want to use it there.
-        \add_filter('comment_text', array('WGOM\CsvTable', 'shortcode_in_comment'));
-        \add_action('wp_enqueue_scripts', array('WGOM\CsvTable', 'enqueue_scripts'));
+        \add_filter('comment_text', array(self::class, 'shortcode_in_comment'));
+        \add_action('wp_enqueue_scripts', array(self::class, 'enqueue_scripts'));
     }
 
     public static function enqueue_scripts() {
@@ -66,8 +66,8 @@ class CsvTable {
         $_shortcode_tags = $shortcode_tags;
         $shortcode_tags = array();
 
-        \add_shortcode('sr', array('WGOM\CsvTable', 'sr_shortcode_cb'));
-        \add_shortcode('table', array('WGOM\CsvTable', 'table_shortcode_cb'));
+        \add_shortcode('sr', array(self::class, 'sr_shortcode_cb'));
+        \add_shortcode('table', array(self::class, 'table_shortcode_cb'));
         $new_content = \do_shortcode($content);
 
         $shortcode_tags = $_shortcode_tags;
