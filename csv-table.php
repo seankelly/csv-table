@@ -36,7 +36,7 @@ namespace WGOM;
 class CsvTable {
     const VERSION = 2.0;
 
-    public function init() {
+    public static function init() {
         // Add the shortcode for posts.
         \add_shortcode('sr', array('WGOM\CsvTable', 'sr_shortcode_cb'));
         \add_shortcode('table', array('WGOM\CsvTable', 'table_shortcode_cb'));
@@ -46,7 +46,7 @@ class CsvTable {
         \add_action('wp_enqueue_scripts', array('WGOM\CsvTable', 'enqueue_scripts'));
     }
 
-    public function enqueue_scripts() {
+    public static function enqueue_scripts() {
         \wp_enqueue_style('csv-table', plugins_url('sr-table.css', __FILE__));
         \wp_enqueue_script('csv-table',
                           \plugins_url('table-sort.js', __FILE__),
@@ -56,7 +56,7 @@ class CsvTable {
             );
     }
 
-    public function shortcode_in_comment($content) {
+    public static function shortcode_in_comment($content) {
         global $shortcode_tags;
 
         if (empty($shortcode_tags) || !is_array($shortcode_tags)) {
@@ -75,7 +75,7 @@ class CsvTable {
         return $new_content;
     }
 
-    public function sr_shortcode_cb($attrs, $content=null) {
+    public static function sr_shortcode_cb($attrs, $content=null) {
         if (is_null($content)) {
             return '';
         }
@@ -108,7 +108,7 @@ class CsvTable {
                . '</table>');
     }
 
-    public function table_shortcode_cb($attrs, $content=null) {
+    public static function table_shortcode_cb($attrs, $content=null) {
         if (is_null($content)) {
             return '';
         }
@@ -153,7 +153,7 @@ class CsvTable {
                . '</table>');
     }
 
-    private function make_row($is_header, $columns, &$thead) {
+    private static function make_row($is_header, $columns, &$thead) {
         $row_classes = array();
 
         // Loop through the columns twice in order to count the number of cells
@@ -209,7 +209,7 @@ class CsvTable {
         return $html;
     }
 
-    private function wrap_column($column, $tag) {
+    private static function wrap_column($column, $tag) {
         $align = '';
         $alpha_count = preg_match_all('/[a-z]/i', $column, $matches);
         $len = strlen($column);
