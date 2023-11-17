@@ -85,6 +85,8 @@ class CsvTable {
 
         // Remove any '<br />' from the content.
         $content = preg_replace('|<br />$|m', '', $content);
+        // Convert all smart quotes to regular double quotes.
+        $content = str_replace(array('&#8220;', '&#8221;', '&#8243;'), '"', $content);
 
         // Content is not null. Assume it's CSV data and try to make sense of it.
         $rows = str_getcsv($content, "\n");
