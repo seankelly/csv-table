@@ -116,17 +116,19 @@ class CsvTable {
         }
 
         $delimiter = ',';
-        if (array_key_exists($attrs, 'delimiter')) {
-                $delimiter = $attrs['delimiter'];
-        }
-
         $show_header = FALSE;
-        if (array_key_exists($attrs, 'header')) {
-            $header_opt = strtolower($attrs['header']);
-            if ($header_opt === 'y' || $header_opt === 'yes' || $header_opt === 'true') {
-                $show_header = TRUE;
-            }
-        }
+	if (is_array($attrs)) {
+		if (array_key_exists($attrs, 'delimiter')) {
+			$delimiter = $attrs['delimiter'];
+		}
+
+		if (array_key_exists($attrs, 'header')) {
+			$header_opt = strtolower($attrs['header']);
+			if ($header_opt === 'y' || $header_opt === 'yes' || $header_opt === 'true') {
+				$show_header = TRUE;
+			}
+		}
+	}
 
         $thead = FALSE;
         $final_html = array();
